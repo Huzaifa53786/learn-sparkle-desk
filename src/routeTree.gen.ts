@@ -26,6 +26,7 @@ import { Route as AppCoursesRouteImport } from './routes/_app.courses'
 import { Route as AppAssignmentsRouteImport } from './routes/_app.assignments'
 import { Route as AppAnnouncementsRouteImport } from './routes/_app.announcements'
 import { Route as AppActivityRouteImport } from './routes/_app.activity'
+import { Route as AppQuizzesNewRouteImport } from './routes/_app.quizzes.new'
 import { Route as AppQuizQuizIdRouteImport } from './routes/_app.quiz.$quizId'
 import { Route as AppCoursesCourseIdRouteImport } from './routes/_app.courses.$courseId'
 
@@ -113,6 +114,11 @@ const AppActivityRoute = AppActivityRouteImport.update({
   path: '/activity',
   getParentRoute: () => AppRoute,
 } as any)
+const AppQuizzesNewRoute = AppQuizzesNewRouteImport.update({
+  id: '/new',
+  path: '/new',
+  getParentRoute: () => AppQuizzesRoute,
+} as any)
 const AppQuizQuizIdRoute = AppQuizQuizIdRouteImport.update({
   id: '/quiz/$quizId',
   path: '/quiz/$quizId',
@@ -135,7 +141,7 @@ export interface FileRoutesByFullPath {
   '/courses': typeof AppCoursesRouteWithChildren
   '/dashboard': typeof AppDashboardRoute
   '/profile': typeof AppProfileRoute
-  '/quizzes': typeof AppQuizzesRoute
+  '/quizzes': typeof AppQuizzesRouteWithChildren
   '/reports': typeof AppReportsRoute
   '/results': typeof AppResultsRoute
   '/settings': typeof AppSettingsRoute
@@ -143,6 +149,7 @@ export interface FileRoutesByFullPath {
   '/users': typeof AppUsersRoute
   '/courses/$courseId': typeof AppCoursesCourseIdRoute
   '/quiz/$quizId': typeof AppQuizQuizIdRoute
+  '/quizzes/new': typeof AppQuizzesNewRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -155,7 +162,7 @@ export interface FileRoutesByTo {
   '/courses': typeof AppCoursesRouteWithChildren
   '/dashboard': typeof AppDashboardRoute
   '/profile': typeof AppProfileRoute
-  '/quizzes': typeof AppQuizzesRoute
+  '/quizzes': typeof AppQuizzesRouteWithChildren
   '/reports': typeof AppReportsRoute
   '/results': typeof AppResultsRoute
   '/settings': typeof AppSettingsRoute
@@ -163,6 +170,7 @@ export interface FileRoutesByTo {
   '/users': typeof AppUsersRoute
   '/courses/$courseId': typeof AppCoursesCourseIdRoute
   '/quiz/$quizId': typeof AppQuizQuizIdRoute
+  '/quizzes/new': typeof AppQuizzesNewRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -177,7 +185,7 @@ export interface FileRoutesById {
   '/_app/courses': typeof AppCoursesRouteWithChildren
   '/_app/dashboard': typeof AppDashboardRoute
   '/_app/profile': typeof AppProfileRoute
-  '/_app/quizzes': typeof AppQuizzesRoute
+  '/_app/quizzes': typeof AppQuizzesRouteWithChildren
   '/_app/reports': typeof AppReportsRoute
   '/_app/results': typeof AppResultsRoute
   '/_app/settings': typeof AppSettingsRoute
@@ -185,6 +193,7 @@ export interface FileRoutesById {
   '/_app/users': typeof AppUsersRoute
   '/_app/courses/$courseId': typeof AppCoursesCourseIdRoute
   '/_app/quiz/$quizId': typeof AppQuizQuizIdRoute
+  '/_app/quizzes/new': typeof AppQuizzesNewRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -207,6 +216,7 @@ export interface FileRouteTypes {
     | '/users'
     | '/courses/$courseId'
     | '/quiz/$quizId'
+    | '/quizzes/new'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -227,6 +237,7 @@ export interface FileRouteTypes {
     | '/users'
     | '/courses/$courseId'
     | '/quiz/$quizId'
+    | '/quizzes/new'
   id:
     | '__root__'
     | '/'
@@ -248,6 +259,7 @@ export interface FileRouteTypes {
     | '/_app/users'
     | '/_app/courses/$courseId'
     | '/_app/quiz/$quizId'
+    | '/_app/quizzes/new'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -379,6 +391,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppActivityRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/quizzes/new': {
+      id: '/_app/quizzes/new'
+      path: '/new'
+      fullPath: '/quizzes/new'
+      preLoaderRoute: typeof AppQuizzesNewRouteImport
+      parentRoute: typeof AppQuizzesRoute
+    }
     '/_app/quiz/$quizId': {
       id: '/_app/quiz/$quizId'
       path: '/quiz/$quizId'
@@ -408,6 +427,18 @@ const AppCoursesRouteWithChildren = AppCoursesRoute._addFileChildren(
   AppCoursesRouteChildren,
 )
 
+interface AppQuizzesRouteChildren {
+  AppQuizzesNewRoute: typeof AppQuizzesNewRoute
+}
+
+const AppQuizzesRouteChildren: AppQuizzesRouteChildren = {
+  AppQuizzesNewRoute: AppQuizzesNewRoute,
+}
+
+const AppQuizzesRouteWithChildren = AppQuizzesRoute._addFileChildren(
+  AppQuizzesRouteChildren,
+)
+
 interface AppRouteChildren {
   AppActivityRoute: typeof AppActivityRoute
   AppAnnouncementsRoute: typeof AppAnnouncementsRoute
@@ -415,7 +446,7 @@ interface AppRouteChildren {
   AppCoursesRoute: typeof AppCoursesRouteWithChildren
   AppDashboardRoute: typeof AppDashboardRoute
   AppProfileRoute: typeof AppProfileRoute
-  AppQuizzesRoute: typeof AppQuizzesRoute
+  AppQuizzesRoute: typeof AppQuizzesRouteWithChildren
   AppReportsRoute: typeof AppReportsRoute
   AppResultsRoute: typeof AppResultsRoute
   AppSettingsRoute: typeof AppSettingsRoute
@@ -431,7 +462,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppCoursesRoute: AppCoursesRouteWithChildren,
   AppDashboardRoute: AppDashboardRoute,
   AppProfileRoute: AppProfileRoute,
-  AppQuizzesRoute: AppQuizzesRoute,
+  AppQuizzesRoute: AppQuizzesRouteWithChildren,
   AppReportsRoute: AppReportsRoute,
   AppResultsRoute: AppResultsRoute,
   AppSettingsRoute: AppSettingsRoute,

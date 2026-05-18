@@ -1,17 +1,30 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ClipboardList, Clock, ArrowRight } from "lucide-react";
+import { ClipboardList, Clock, ArrowRight, Plus } from "lucide-react";
 import { quizzes, courses } from "@/lib/mock-data";
 import { PageHeader } from "@/components/AppShell";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { useAuth } from "@/lib/store";
 
 export const Route = createFileRoute("/_app/quizzes")({ component: QuizzesPage });
 
 function QuizzesPage() {
+  const role = useAuth((s) => s.user?.role);
+  const isTeacher = role === "teacher" || role === "admin";
   return (
     <div>
-      <PageHeader title="Quizzes" subtitle="Test your knowledge — start when you're ready" />
+      <PageHeader
+        title="Quizzes"
+        subtitle={isTeacher ? "Manage and build quizzes for your courses" : "Test your knowledge — start when you're ready"}
+        action={
+          isTeacher ? (
+            <Button asChild>
+              <Link to="/quizzes/new"><Plus className="size-4" /> New quiz</Link>
+            </Button>
+          ) : undefined
+        }
+      />
       <div className="grid sm:grid-cols-2 gap-5">
         {quizzes.map((q) => {
           const course = courses.find((c) => c.id === q.courseId);
@@ -31,8 +44,10 @@ function QuizzesPage() {
                   </div>
                 </div>
               </div>
-              <Button asChild className="w-full mt-5">
-                <Link to="/quiz/$quizId" params={{ quizId: q.id }}>Start quiz <ArrowRight className="size-4" /></Link>
+              <Button asChild className="w-full mt-5" variant={isTeacher ? "outline" : "default"}>
+                <Link to="/quiz/$quizId" params={{ quizId: q.id }}>
+                  {isTeacher ? "Preview quiz" : "Start quiz"} <ArrowRight className="size-4" />
+                </Link>
               </Button>
             </Card>
           );
