@@ -84,7 +84,7 @@ export const courses: Course[] = [
     description: "Foundational algorithms — sorting, searching, graphs, complexity analysis.",
     studentIds: ["s1", "s2"],
     progress: 62,
-    color: "from-indigo-500 to-violet-500",
+    color: "from-indigo-600 to-violet-600",
   },
   {
     id: "c2",
@@ -95,7 +95,7 @@ export const courses: Course[] = [
     description: "Vectors, matrices, transformations, eigenvalues and applications.",
     studentIds: ["s1"],
     progress: 28,
-    color: "from-emerald-500 to-teal-500",
+    color: "from-slate-700 to-indigo-700",
   },
   {
     id: "c3",
@@ -106,7 +106,7 @@ export const courses: Course[] = [
     description: "Design systems, typography, motion, and responsive layouts.",
     studentIds: ["s1", "s2"],
     progress: 84,
-    color: "from-rose-500 to-amber-500",
+    color: "from-blue-700 to-indigo-600",
   },
 ];
 
